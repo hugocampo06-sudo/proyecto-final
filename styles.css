@@ -1,0 +1,387 @@
+/* --- Variables de Identidad Universitaria (Azul, Rojo y Blanco) --- */
+:root {
+    --primary: #002B49;        /* Azul Marino Institucional */
+    --primary-light: #004B7A;  /* Azul de Enfoque */
+    --secondary: #D22630;      /* Rojo de Acento */
+    --secondary-hover: #B01E25;
+    --bg-main: #F4F6F8;        /* Blanco/Gris Claro de Fondo */
+    --bg-card: #FFFFFF;        /* Blanco Puro para secciones */
+    --text-dark: #1A2530;      /* Texto de Alta Legibilidad */
+    --text-muted: #606F7B;
+    --border-color: #E2E8F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--bg-main);
+    /* Fondo sutil estilo cuadrícula de ingeniería */
+    background-image: linear-gradient(rgba(0, 43, 73, 0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 43, 73, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+/* --- Barra de Navegación Estilizada --- */
+header {
+    background-color: var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+.logo {
+    color: #FFFFFF;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+}
+
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: #FFFFFF;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* --- Sección Hero de Impacto --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary) 0%, #001524 100%);
+    color: #FFFFFF;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 5px solid var(--secondary);
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--secondary);
+    color: #FFFFFF;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: 2.6rem;
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #CBD5E1;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--secondary);
+    color: #FFFFFF;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+.btn:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* --- Diseño Estructurado por Bloques/Tarjetas --- */
+.card-section {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 35px;
+    margin: 35px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-section h2 {
+    font-size: 1.7rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid var(--bg-main);
+    padding-bottom: 10px;
+}
+
+.step-num {
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+.section-intro {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+/* --- Layouts Internos Flexibles --- */
+.section-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.text-content p {
+    margin-bottom: 15px;
+}
+
+.highlight-box {
+    padding: 25px;
+    border-radius: 6px;
+    text-align: center;
+    font-style: italic;
+}
+
+.blue-box {
+    background-color: rgba(0, 43, 73, 0.04);
+    border-left: 4px solid var(--primary);
+}
+
+.red-box {
+    background-color: rgba(210, 38, 48, 0.04);
+    border-left: 4px solid var(--secondary);
+}
+
+.icon-big {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.blue-box .icon-big { color: var(--primary); }
+.red-box .icon-big { color: var(--secondary); }
+
+/* Grid de Tarjetas de Características */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* Estilos de bordes creativos de tarjetas */
+.header-blue { border-top: 4px solid var(--primary); }
+.header-red { border-top: 4px solid var(--secondary); }
+.border-blue { border: 1px solid var(--primary); }
+.border-red { border: 1px solid rgba(210, 38, 48, 0.3); }
+
+.feature-card i {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+/* Variación de Caso de Estudio */
+.special-border {
+    border-left: 5px solid var(--primary);
+}
+.sub-title {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: var(--primary);
+    font-size: 1.3rem;
+}
+.risk-card {
+    border-top: 3px solid var(--secondary);
+}
+
+/* --- Alertas y Desafíos --- */
+.warning-banner {
+    background-color: rgba(210, 38, 48, 0.05);
+    border: 1px dashed var(--secondary);
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.warning-banner h4 {
+    color: var(--secondary);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Contenedores de Tecnologías */
+.tech-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tech-item {
+    background-color: #F8FAFC;
+    padding: 20px;
+    border-radius: 6px;
+}
+.side-blue { border-left: 4px solid var(--primary); }
+.side-red { border-left: 4px solid var(--secondary); }
+
+.tech-item h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+/* --- Tablas Limpias --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* --- Cierre de Página --- */
+.references-list {
+    list-style: none;
+    margin-top: 10px;
+}
+.references-list li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+.references-list i {
+    color: var(--secondary);
+    margin-right: 8px;
+}
+
+footer {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.85rem;
+    border-top: 4px solid var(--secondary);
+}
+
+/* --- Responsividad del Menú Móvil --- */
+@media screen and (max-width: 968px) {
+    .section-grid { grid-template-columns: 1fr; }
+}
+
+@media screen and (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        right: 0;
+        top: 60px;
+        height: calc(100vh - 60px);
+        background-color: var(--primary);
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 0;
+        gap: 20px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        overflow-y: auto;
+    }
+    .burger { display: block; }
+    .nav-active { transform: translateX(0); }
+    .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+    .toggle .line2 { opacity: 0; }
+    .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+}
